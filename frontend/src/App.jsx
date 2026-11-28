@@ -1,16 +1,9 @@
-import { useEffect, useState } from 'react';
+import Layout from './components/Layout';
 
 function App() {
-  const [message, setMessage] = useState('Chargement...');
-
-  useEffect(() => {
-    fetch('/api/test')
-      .then(res => res.json())
-      .then(data => setMessage(data.message))
-      .catch(() => setMessage('Erreur de connexion à l’API'));
-  }, []);
-
-  return <h1>{message}</h1>;
+  return (
+    <Layout/>
+  );
 }
 
 export default App;
