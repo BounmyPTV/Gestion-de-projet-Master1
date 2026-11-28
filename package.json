@@ -1,9 +1,13 @@
 {
   "name": "gestion-de-projet-master1",
   "version": "1.0.0",
+  "workspaces": ["backend", "frontend"],
   "description": "Développement d'une application web pour le CEFISI (Projet Master 1)",
   "main": "index.js",
   "scripts": {
+    "dev" : "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm start -w backend",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -17,5 +21,8 @@
   "bugs": {
     "url": "https://github.com/BounmyPTV/Gestion-de-projet-Master1/issues"
   },
-  "homepage": "https://github.com/BounmyPTV/Gestion-de-projet-Master1#readme"
+  "homepage": "https://github.com/BounmyPTV/Gestion-de-projet-Master1#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
 }
