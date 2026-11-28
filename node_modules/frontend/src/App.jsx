@@ -1,8 +1,12 @@
-import Layout from './components/Layout';
+import Layout from './components/Template/Layout';
 
 function App() {
   return (
-    <Layout/>
+    <>
+      <Layout title="">
+        <h1>Hello World !</h1>
+      </Layout>
+    </>
   );
 }
 
