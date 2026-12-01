@@ -14,11 +14,11 @@ export default function Sidebar({ isOpen }) {
   ]
   return (
     <aside  
-      className={`transition-[width,visibility] duration-300 ${
+      className={`overflow-hidden transition-[width,visibility] duration-300 ${
       isOpen ? "w-70" : "invisible w-0"
       }`}
       >
-      <nav className="fixed inset-y-0 left-0 w-70 flex flex-col shadow-xl bg-white">
+      <nav className="h-full inset-y-0 left-0 w-70 flex flex-col shadow-xl bg-white">
         <img src="/public/logo-cefisi.png" alt="Logo CEFISI"></img> {/*LOGO CEFISI A INSERER*/} 
         <ul className="m-5">
           {
