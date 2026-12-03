@@ -2,7 +2,7 @@ export default function Login() {
   return (
     <>
       <div className="flex">
-        <div className="flex flex-col px-20 w-1/2 bg-white">
+        <div className="flex flex-col px-20 md:w-1/2 bg-white ">
 
           <div className="flex justify-center">
             <img src="/logo-cefisi.png" alt="Logo CEFISI" className="w-40"/> {/* LOGO A CHANGER */}
@@ -25,7 +25,7 @@ export default function Login() {
           </div>
         </div>
 
-        <div className="w-1/2 bg-[url(/6129291.jpg)] bg-cover min-h-screen brightness-50">
+        <div className="w-1/2 bg-[url(/students.jpg)] bg-cover bg-center min-h-screen brightness-50">
         </div>
       </div>
     </>
