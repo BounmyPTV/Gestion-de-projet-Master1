@@ -20,8 +20,8 @@ export default function Login() {
               <label htmlFor="">Mot de passe</label>
               <input id="password" type="password" className="p-2 text-sm rounded-lg border-1 border-gray-300"/>
               <div className="flex flex-row">
-                <input id="remember" type="checkbox" className="gap-x-3"/>
-                <label htmlFor="remember" >Se souvenir de moi</label>
+                <input id="remember" type="checkbox" className="me-1"/>
+                <label htmlFor="remember">Se souvenir de moi</label>
               </div>
               <button type="submit" className="p-2 font-bold bg-indigo-600 rounded-lg text-white cursor-pointer">Se connecter</button>
               <a href="#" className="text-sm underline">Mot de passe oublié</a>
