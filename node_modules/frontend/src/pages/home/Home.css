@@ -1,0 +1,14 @@
+#fpec {
+  list-style: inside;
+}
+
+a:hover{
+  text-decoration: underline;
+}
+
+.session {
+  .innerList {
+    list-style: circle;
+  }
+  list-style: inside;
+}

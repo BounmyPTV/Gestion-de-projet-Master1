@@ -1,10 +1,8 @@
 export default function Footer() {
   const socialNetworks = [
     /* ! COMPLETER AVEC LES LIENS DES AUTRES PAGES ! */
-    {label: 'Connexion', href:"#"},
-    {label: 'Facebook', href:"#"},
-    {label: 'LinkedIn', href:"#"},
-    {label: 'Chef de projet Blockchain', href:"#"},
+    {label: 'Facebook', href:"https://www.facebook.com/Cefisi/"},
+    {label: 'LinkedIn', href:"https://www.linkedin.com/school/cefisi/home/"},
   ];
   return (
     <footer className="bg-gray-50">
