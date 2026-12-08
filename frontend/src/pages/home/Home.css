@@ -2,6 +2,10 @@
   list-style: inside;
 }
 
+#formations-a-la-cartes {
+  list-style: square;
+}
+
 a:hover{
   text-decoration: underline;
 }
