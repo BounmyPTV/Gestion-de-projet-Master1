@@ -11,7 +11,7 @@
     {
       title: "Des formations reconnues et de haut niveau",
       text: "Nos formations sont certifiées auprès de France compétences au niveau le plus haut : niveau 7 (bac+5) pour la maîtrise d'ouvrage et 6 (bac+4) pour le développement.",
-      more: "Intensives, basées sur la pratique et les projets, elles vous renddent opérationnels en quelques mois (3 en centre et 6 en entreprise)."
+      more: "Intensives, basées sur la pratique et les projets, elles vous rendent opérationnels en quelques mois (3 en centre et 6 en entreprise)."
     },
     {
       title: "Des possibilités de prise en charge du financement",
@@ -21,7 +21,15 @@
     {
       title: "Des formations courtes à la carte",
       text: "Nos formations certifiantes sont organisées en blocs de compétences. Il est possible de suivre l'intégralité de chaque parcours, ou simplement le ou les blocs dont vous avez besoin.",
-      more: "Formations à la carte : Recueil et cadrage du besoin (4 jours); Test et Recette d'application informatique (6 jours); Gestion et pilotage de projet (6 jours); Transformation numérique (3 jours); Base de données et SQL (6 jours); UML (4 jours)"
+      more: 
+        <ul id="formations-a-la-cartes">
+          <li>Recueil et cadrage du besoin (4 jours)</li>
+          <li>Test et recette d'application informatique (6 jours)</li>
+          <li>Gestion de pilotage de projet (6 jours)</li>
+          <li>Transformation numérique (3 jours)</li>
+          <li>Base de données et SQL (6 jours)</li>
+          <li>UML (4 jours)</li>
+        </ul>
     },
   ]
 
@@ -50,8 +58,9 @@
               }</button>
           </div>
         </div>
-        <div className={`overflow-hidden transition-[height,visibility] duration-300 rounded-b-xl bg-blue-200 px-3 py-3 ${isSectionOpen ? "flex justify-center h-24 mx-3" : "invisible h-0"}`}>
-          <p>{more}</p></div>
+        <div className={`overflow-hidden transition-[height,visibility] duration-500 ease-in-out rounded-b-xl bg-blue-200 px-3 ${isSectionOpen ? "flex justify-center min-h-24 mx-3 py-3" : "invisible h-0"}`}>
+          <p>{more}</p>
+        </div>
       </section>
     );
   }
@@ -60,18 +69,23 @@
     return (
       <Layout title={"La reconversion agile en informatique d'entreprise"}>
         <div className="m-5">
-          <div className="bg-gray-200 p-3">
-            <div className="">
-              <h2 className="mb-2 text-lg font-medium text-indigo-900">CEFISI : le CFA aux formations courtes et modulaires</h2>
-              <p className="mb-3 text-sm text-blue-900">Adaptées aux salariés, aux étudiants en recherche d’une réorientation, et aux entreprises, développez vos compétences en gestion de projet, pilotage SI, spécialisations en développement MOA, No Code et Blockchain.</p>
+          <div className="flex gap-4">
+            <div className="basis-2/4 p-3 bg-gray-200">
+              <div className="">
+                <h2 className="mb-2 text-lg font-medium text-indigo-900">CEFISI : le CFA aux formations courtes et modulaires</h2>
+                <p className="mb-3 text-sm text-blue-900">Adaptées aux salariés, aux étudiants en recherche d’une réorientation, et aux entreprises, développez vos compétences en gestion de projet, pilotage SI, spécialisations en développement MOA, No Code et Blockchain.</p>
+              </div>
+              <div>
+                <h3 className="text-lg font-medium">Toutes les formations peuvent être financées ou prises en charge.</h3>
+                <ul id="fpec" className="ms-5 text-sm font-medium">
+                  <li>Certifications reconnues RNCP</li>
+                  <li>Éligible CPF et accessible via la VAE</li>
+                  <li>Possibilité d'obtenir un bloc de compétences</li>
+                </ul>
+              </div>
             </div>
-            <div>
-              <h3 className="text-lg font-medium">Toutes les formations peuvent être financées ou prises en charge.</h3>
-              <ul id="fpec" className="ms-5 text-sm font-medium">
-                <li>Certifications reconnues RNCP</li>
-                <li>Éligible CPF et accessible via la VAE</li>
-                <li>Possibilité d'obtenir un bloc de compétences</li>
-              </ul>
+            <div className="">
+              <img src="figure-insertion-2022.png" alt="" />
             </div>
           </div>
 
@@ -143,18 +157,18 @@
             <Section key={section.title} {...section}/>
           )}
 
-          <div className="flex justify-center">
-            <div className="basis-1/4 flex justify-center border border-red-500">
-              <img src="/partenaire-france-travail.png" alt="" />
+          <div className="flex justify-center gap-10">
+            <div className="basis-1/4 flex justify-center">
+              <img className="object-contain" src="/partenaire-france-travail.png" alt="Logo France Travail" />
             </div>
-            <div className="basis-1/4 flex justify-center border border-red-500">
-              <img src="/partenaire-regionIDF.png" alt="" />
+            <div className="basis-1/4 flex justify-center">
+              <img className="object-contain" src="/partenaire-regionIDF.png" alt="Logo Région IDF" />
             </div>
-            <div className="basis-1/4 flex justify-center border border-red-500">
-              <img src="/partenaire-france-travail.png" alt="" />
+            <div className="basis-1/4 flex justify-center">
+              <img className="object-contain" src="/partenaire-yogosha.png" alt="Logo Yogosha" />
             </div>
-            <div className="basis-1/4 flex justify-center border border-red-500">
-              <img src="/partenaire-france-travail.png" alt="" />
+            <div className="basis-1/4 flex justify-center">
+              <img className="object-contain" src="/partenaire-afmtelethon.jpg" alt="AFMTéléthon" />
             </div>
           </div>
         </div>

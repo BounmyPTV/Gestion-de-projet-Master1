@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
 export default function Header({ title, isBarOpen }) {
-
   return (
     <header>
       <div className="flex justify-between m-4 mt-7 p-2">
