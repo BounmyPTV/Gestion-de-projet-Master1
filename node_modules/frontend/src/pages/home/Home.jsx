@@ -21,7 +21,7 @@
     {
       title: "Des formations courtes à la carte",
       text: "Nos formations certifiantes sont organisées en blocs de compétences. Il est possible de suivre l'intégralité de chaque parcours, ou simplement le ou les blocs dont vous avez besoin.",
-      more: ""
+      more: "Formations à la carte : Recueil et cadrage du besoin (4 jours); Test et Recette d'application informatique (6 jours); Gestion et pilotage de projet (6 jours); Transformation numérique (3 jours); Base de données et SQL (6 jours); UML (4 jours)"
     },
   ]
 
@@ -142,6 +142,21 @@
           {sections.map(section => 
             <Section key={section.title} {...section}/>
           )}
+
+          <div className="flex justify-center">
+            <div className="basis-1/4 flex justify-center border border-red-500">
+              <img src="/partenaire-france-travail.png" alt="" />
+            </div>
+            <div className="basis-1/4 flex justify-center border border-red-500">
+              <img src="/partenaire-regionIDF.png" alt="" />
+            </div>
+            <div className="basis-1/4 flex justify-center border border-red-500">
+              <img src="/partenaire-france-travail.png" alt="" />
+            </div>
+            <div className="basis-1/4 flex justify-center border border-red-500">
+              <img src="/partenaire-france-travail.png" alt="" />
+            </div>
+          </div>
         </div>
       </Layout>      
       );
