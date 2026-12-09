@@ -58,7 +58,7 @@
               }</button>
           </div>
         </div>
-        <div className={`overflow-hidden transition-[height,visibility] duration-500 ease-in-out rounded-b-xl bg-blue-200 px-3 ${isSectionOpen ? "flex justify-center min-h-24 mx-3 py-3" : "invisible h-0"}`}>
+        <div className={`overflow-hidden transition-[height,visibility] duration-500 ease-in-out rounded-b-xl bg-blue-300 px-3 ${isSectionOpen ? "flex justify-center min-h-24 mx-3 py-3" : "invisible h-0"}`}>
           <p>{more}</p>
         </div>
       </section>
