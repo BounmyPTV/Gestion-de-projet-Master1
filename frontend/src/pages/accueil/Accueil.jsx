@@ -1,5 +1,5 @@
 import Layout from "../../components/Template/Layout";
-import "./Home.css";
+import "./Accueil.css";
 import { useState } from "react";
 
 const sections = [

@@ -1,5 +1,5 @@
 import Layout from "../../components/Template/Layout";
-import "./Training.css";
+import "./Formations.css";
 import { useState } from "react";
 
 const parcours = [

@@ -2,19 +2,27 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './index.css'
-import Home from './pages/home/Home'
-import Login from './pages/login/Login';
-import Training from './pages/trainings/Training';
+import Home from './pages/accueil/Accueil'
+import Login from './pages/connexion/Connexion';
+import Training from './pages/formations/Formations';
 import MoaPage from './pages/MOA/MoaPage';
+import Blockchain from './pages/blockchain/Blockchain';
+import NoCode from './pages/ConcepteurDeveloppeur/ConcepteurDeveloppeur';
+import Approche from './pages/approche/Approche';
+import Equipe from './pages/equipe/Equipe';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
         <Route path='/' element={<Home />}/>
-        <Route path='/login' element={<Login />}/>
-        <Route path="/training" element={<Training />}/>
-        <Route path="/moa" element={<MoaPage />} />
+        <Route path='/connexion' element={<Login />}/>
+        <Route path='/formations' element={<Training />}/>
+        <Route path='/moa' element={<MoaPage />} />
+        <Route path='/blockchain' element={<Blockchain />}/>
+        <Route path='/nocode' element={<NoCode />}/>
+        <Route path='/approche' element={<Approche />}/>
+        <Route path='/equipe' element={<Equipe />}/>
       </Routes>
     </BrowserRouter>
   </StrictMode>,
