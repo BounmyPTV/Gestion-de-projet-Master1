@@ -32,7 +32,7 @@ export default function Header({
         </button>
 
         <Link
-          to={"/login"}
+          to={"/connexion"}
           className="cursor-pointer font-medium text-gray-700 hover:text-indigo-900 hover:underline transition-colors"
         >
           Connexion
