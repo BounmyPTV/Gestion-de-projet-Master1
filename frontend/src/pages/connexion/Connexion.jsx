@@ -43,26 +43,33 @@ export default function Login() {
 
     setIsLoading(true);
 
-    try {
-      // Simulation d'un appel API (à remplacer par votre vrai fetch/axios)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+ try {
+      const response = await fetch("http://localhost:3001/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: identifier, password }),
+      });
 
-      // Exemple de vérification (à adapter selon votre backend)
-      if (password === "erreur") {
-        throw new Error("Identifiant ou mot de passe incorrect.");
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.erreur || "Identifiant ou mot de passe incorrect.");
       }
 
-      // Gestion de "Se souvenir de moi"
+      // Enregistrer le token JWT pour accéder à l'espace Admin
+      localStorage.setItem("cefisi_token", data.token);
+      localStorage.setItem("cefisi_admin_email", data.email);
+
       if (rememberMe) {
         localStorage.setItem("cefisi_remembered_id", identifier);
       } else {
         localStorage.removeItem("cefisi_remembered_id");
       }
 
-      // Redirection vers le tableau de bord ou l'accueil après connexion
-      navigate("/");
+      // Rediriger directement vers l'espace Admin de gestion des pages
+      navigate("/admin");
     } catch (err) {
-      setError(err.message || "Une erreur est survenue lors de la connexion.");
+      setError(err.message || "Impossible de contacter le serveur.");
     } finally {
       setIsLoading(false);
     }

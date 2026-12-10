@@ -12,7 +12,8 @@ import Approche from './pages/approche/Approche';
 import Equipe from './pages/equipe/Equipe';
 import Contact from './pages/contacts/Contact';
 import InformationsImportantes from './pages/infos-import/InformationsImportantes';
-
+import AdminPages from "./pages/Admin/AdminPages";
+import DynamicFormation from "./pages/DynamicFormation/DynamicFormation";
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
@@ -27,6 +28,8 @@ createRoot(document.getElementById('root')).render(
         <Route path='/equipe' element={<Equipe />}/>
         <Route path='/contact' element={<Contact />}/>
         <Route path='/infos-importantes' element={<InformationsImportantes />}/>
+        <Route path="/admin" element={<AdminPages />} />
+<Route path="/formation/:slug" element={<DynamicFormation />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
