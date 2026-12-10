@@ -214,6 +214,20 @@ export default function Login() {
               )}
             </button>
           </form>
+
+          <div className="flex items-center gap-3 my-5">
+            <span className="h-px flex-1 bg-gray-200" />
+            <span className="text-sm text-gray-500">ou</span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate("/inscription")}
+            className="p-2.5 font-bold text-indigo-600 border border-indigo-600 hover:bg-indigo-50 rounded-lg cursor-pointer transition"
+          >
+            Créer un compte
+          </button>
         </div>
 
         {/* Bouton Retour */}

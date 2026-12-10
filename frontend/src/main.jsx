@@ -20,6 +20,7 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path='/' element={<Home />}/>
         <Route path='/connexion' element={<Login />}/>
+        <Route path='/inscription' element={<Inscription />}/>
         <Route path='/formations' element={<Training />}/>
         <Route path='/moa' element={<MoaPage />} />
         <Route path='/blockchain' element={<Blockchain />}/>

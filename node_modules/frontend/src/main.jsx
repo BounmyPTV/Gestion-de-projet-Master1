@@ -12,6 +12,7 @@ import Approche from './pages/approche/Approche';
 import Equipe from './pages/equipe/Equipe';
 import Contact from './pages/contacts/Contact';
 import InformationsImportantes from './pages/infos-import/InformationsImportantes';
+import Inscription from './pages/inscription/Inscription';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -19,6 +20,7 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path='/' element={<Home />}/>
         <Route path='/connexion' element={<Login />}/>
+        <Route path='/inscription' element={<Inscription />}/>
         <Route path='/formations' element={<Training />}/>
         <Route path='/moa' element={<MoaPage />} />
         <Route path='/blockchain' element={<Blockchain />}/>
