@@ -37,29 +37,53 @@ function PrincipleCard({ principle }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className={`approche-principle-card ${expanded ? 'is-expanded' : ''}`}>
-      <div className="principle-top">
-        <span className="principle-number">{principle.number}</span>
-        <span className="principle-icon">{principle.icon}</span>
+    <article className="relative flex h-full min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white p-10 shadow-md">
+      {/* Contenu de la carte */}
+      <div className="flex items-center justify-between">
+        <span className="text-5xl font-extrabold text-sky-200">{principle.number}</span>
+        <span className="flex size-20 items-center justify-center rounded-2xl bg-sky-50 text-3xl">
+          {principle.icon}
+        </span>
       </div>
 
-      <h3>{principle.title}</h3>
-      <p>{principle.description}</p>
+      <h3 className="mt-8 text-2xl text-[#134e85]">{principle.title}</h3>
+      <p className="mt-4 leading-8 text-slate-500">{principle.description}</p>
 
-      {expanded && (
-        <div className="principle-details">
-          {principle.details}
-        </div>
-      )}
-
+      {/* mt-auto : le bouton reste en bas de chaque carte */}
       <button
-        className="principle-button"
-        onClick={() => setExpanded(!expanded)}
+        type="button"
+        onClick={() => setExpanded(true)}
         aria-expanded={expanded}
+        className="mt-auto flex cursor-pointer items-center gap-2 self-start pt-8 font-bold text-[#1a6aa8]"
       >
-        {expanded ? 'Réduire' : 'Découvrir'}
-        <span>{expanded ? '−' : '+'}</span>
+        Découvrir
+        <span className="text-xl" aria-hidden="true">+</span>
       </button>
+
+      {/* Panneau interne : couvre la carte sans changer sa taille */}
+      <div
+        aria-hidden={!expanded}
+        className={`absolute inset-0 z-10 flex flex-col bg-white p-10 transition duration-500 ease-in-out motion-reduce:transition-none ${
+          expanded
+            ? "visible translate-y-0 opacity-100"
+            : "invisible translate-y-full opacity-0"
+        }`}
+      >
+        <h3 className="text-2xl text-[#134e85]">{principle.title}</h3>
+
+        <p className="mt-4 flex-1 overflow-y-auto pr-1 leading-8 text-slate-500">
+          {principle.details}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setExpanded(false)}
+          className="mt-auto flex cursor-pointer items-center gap-2 self-start pt-6 font-bold text-[#1a6aa8]"
+        >
+          Réduire
+          <span className="text-xl" aria-hidden="true">−</span>
+        </button>
+      </div>
     </article>
   );
 }
@@ -169,12 +193,9 @@ export default function Approche() {
               <p>Trois piliers pour construire des compétences durables.</p>
             </div>
 
-            <div className="approche-bottom-grid">
+            <div className="grid grid-cols-1 auto-rows-fr items-stretch gap-6 md:grid-cols-3">
               {principles.map((principle) => (
-                <PrincipleCard
-                  key={principle.number}
-                  principle={principle}
-                />
+                <PrincipleCard key={principle.number} principle={principle} />
               ))}
             </div>
           </section>

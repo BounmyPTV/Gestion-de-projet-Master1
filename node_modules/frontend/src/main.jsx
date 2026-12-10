@@ -10,6 +10,8 @@ import Blockchain from './pages/blockchain/Blockchain';
 import NoCode from './pages/ConcepteurDeveloppeur/ConcepteurDeveloppeur';
 import Approche from './pages/approche/Approche';
 import Equipe from './pages/equipe/Equipe';
+import Contact from './pages/contacts/Contact';
+import InformationsImportantes from './pages/infos-import/InformationsImportantes';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -23,6 +25,8 @@ createRoot(document.getElementById('root')).render(
         <Route path='/nocode' element={<NoCode />}/>
         <Route path='/approche' element={<Approche />}/>
         <Route path='/equipe' element={<Equipe />}/>
+        <Route path='/contact' element={<Contact />}/>
+        <Route path='/infos-importantes' element={<InformationsImportantes />}/>
       </Routes>
     </BrowserRouter>
   </StrictMode>,

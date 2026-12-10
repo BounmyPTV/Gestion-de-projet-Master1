@@ -112,38 +112,66 @@ function ProfileCards() {
   const [expanded, setExpanded] = useState(null);
 
   return (
-    <div className="nc-profile-grid">
-      {profiles.map((profile) => (
-        <article className="nc-profile-card" key={profile.number}>
-          <div className="nc-profile-top">
-            <span className="nc-profile-number">{profile.number}</span>
-            <span className="nc-profile-icon">{profile.icon}</span>
-          </div>
+    <div className="grid grid-cols-1 auto-rows-fr items-stretch gap-6 md:grid-cols-3">
+      {profiles.map((profile) => {
+        const isOpen = expanded === profile.number;
 
-          <h3>{profile.title}</h3>
-
-          <p>{profile.paragraphs[0]}</p>
-
-          {expanded === profile.number && (
-            <div className="nc-profile-extra">
-              {profile.paragraphs.slice(1).map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          )}
-
-          <button
-            className="nc-profile-button"
-            onClick={() =>
-              setExpanded(expanded === profile.number ? null : profile.number)
-            }
-            aria-expanded={expanded === profile.number}
+        return (
+          <article
+            key={profile.number}
+            className="relative flex min-h-[28rem] flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white p-10 shadow-md"
           >
-            {expanded === profile.number ? 'Voir moins' : 'En savoir plus'}
-            <span>{expanded === profile.number ? '−' : '+'}</span>
-          </button>
-        </article>
-      ))}
+            {/* Contenu de la carte */}
+            <div className="flex items-center justify-between">
+              <span className="text-5xl font-extrabold text-sky-200">{profile.number}</span>
+              <span className="flex size-20 items-center justify-center rounded-2xl bg-sky-50 text-3xl">
+                {profile.icon}
+              </span>
+            </div>
+
+            <h3 className="mt-8 text-2xl text-[#134e85]">{profile.title}</h3>
+            <p className="mt-4 leading-8 text-slate-500">{profile.paragraphs[0]}</p>
+
+            {/* mt-auto : le bouton reste en bas de chaque carte */}
+            <button
+              type="button"
+              onClick={() => setExpanded(profile.number)}
+              aria-expanded={isOpen}
+              className="mt-auto flex cursor-pointer items-center gap-2 self-start pt-8 font-bold text-[#1a6aa8]"
+            >
+              En savoir plus
+              <span className="text-xl" aria-hidden="true">+</span>
+            </button>
+
+            {/* Panneau interne : couvre la carte sans changer sa taille */}
+            <div
+              aria-hidden={!isOpen}
+              className={`absolute inset-0 z-10 flex flex-col bg-white p-10 transition duration-500 ease-in-out motion-reduce:transition-none ${
+                isOpen
+                  ? "visible translate-y-0 opacity-100"
+                  : "invisible translate-y-full opacity-0"
+              }`}
+            >
+              <h3 className="text-2xl text-[#134e85]">{profile.title}</h3>
+
+              <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1 leading-8 text-slate-500">
+                {profile.paragraphs.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setExpanded(null)}
+                className="mt-auto flex cursor-pointer items-center gap-2 self-start pt-6 font-bold text-[#1a6aa8]"
+              >
+                Voir moins
+                <span className="text-xl" aria-hidden="true">−</span>
+              </button>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
