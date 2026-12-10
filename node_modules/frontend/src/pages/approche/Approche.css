@@ -1,0 +1,446 @@
+
+.approche-page {
+  --primary: #1769aa;
+  --primary-dark: #124c83;
+  --secondary: #39a9d6;
+  --text: #26364a;
+  --muted: #64748b;
+  --light: #f3f8fc;
+
+  width: 100%;
+  background: #fff;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.approche-page * {
+  box-sizing: border-box;
+}
+
+/* BANNIÈRE */
+
+.approche-banner {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  background: #153d66;
+}
+
+.approche-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 8s ease;
+}
+
+.approche-banner:hover img {
+  transform: scale(1.04);
+}
+
+.approche-banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(
+    110deg,
+    rgba(13, 47, 91, 0.88),
+    rgba(25, 103, 167, 0.62)
+  );
+}
+
+.banner-content {
+  max-width: 800px;
+  color: white;
+  animation: approcheFade 0.9s ease both;
+}
+
+.banner-label,
+.section-label {
+  display: inline-block;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.banner-label {
+  color: #bceaff;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 8px 17px;
+  border-radius: 30px;
+}
+
+.banner-content h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.12;
+  margin: 15px 0;
+  font-weight: 750;
+}
+
+.banner-content p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.9);
+}
+
+/* CONTENEUR */
+
+.approche-container {
+  max-width: 1450px;
+  padding: 75px 40px;
+  margin: auto;
+}
+
+/* INTRODUCTION */
+
+.approche-intro {
+  max-width: 750px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.approche-intro h2,
+.principles-heading h2 {
+  font-size: clamp(27px, 3vw, 36px);
+  color: var(--primary-dark);
+  margin: 0 0 15px;
+}
+
+.approche-intro p,
+.principles-heading p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* CARTES PRINCIPALES */
+
+.approche-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin-bottom: 85px;
+  align-items: stretch;
+}
+
+.approche-feature-card {
+  background: #fff;
+  padding: 30px;
+  border: 1px solid #e3edf5;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(27, 74, 115, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.approche-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 38px rgba(27, 74, 115, 0.13);
+}
+
+.feature-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e9f0f6;
+}
+
+.feature-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #e8f5fc;
+  border-radius: 16px;
+  font-size: 27px;
+}
+
+.feature-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--secondary);
+  letter-spacing: 1.5px;
+}
+
+.feature-heading h3 {
+  color: var(--primary-dark);
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 5px 0 0;
+}
+
+.approche-feature-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+  margin: 0 0 16px;
+}
+
+.approche-feature-card strong {
+  color: #244e78;
+}
+
+
+.approche-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.approche-illustration img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+}
+
+.agility-card {
+  background: linear-gradient(145deg, #f8fcff, #edf7fd);
+}
+
+.agility-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.agility-tags span {
+  color: var(--primary-dark);
+  background: #dceffa;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* PRINCIPES */
+
+.principles-section {
+  margin-bottom: 75px;
+}
+
+.principles-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.approche-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+  align-items: start;
+}
+
+.approche-principle-card {
+  position: relative;
+  padding: 27px;
+  background: white;
+  border: 1px solid #e3edf5;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(27, 74, 115, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.approche-principle-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(27, 74, 115, 0.13);
+}
+
+.principle-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.principle-number {
+  color: #b5dff2;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.principle-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #e9f6fc;
+  border-radius: 15px;
+  font-size: 24px;
+}
+
+.approche-principle-card h3 {
+  color: var(--primary-dark);
+  font-size: 19px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.approche-principle-card p,
+.principle-details {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.principle-details {
+  padding: 15px;
+  margin-top: 15px;
+  border-left: 3px solid var(--secondary);
+  background: #f3f9fd;
+  border-radius: 0 8px 8px 0;
+  animation: approcheFade 0.3s ease;
+}
+
+.principle-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.principle-button:hover {
+  color: var(--primary-dark);
+}
+
+.principle-button span {
+  font-size: 20px;
+}
+
+/* BANDEAU FINAL */
+
+.approche-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 40px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #15548c, #258bc3);
+  color: white;
+  overflow: hidden;
+}
+
+.approche-cta > div:first-child {
+  max-width: 650px;
+}
+
+.approche-cta span {
+  color: #bceaff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.approche-cta h2 {
+  font-size: clamp(23px, 3vw, 31px);
+  margin: 12px 0;
+}
+
+.approche-cta p {
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+}
+
+.cta-decoration {
+  color: rgba(255,255,255,0.16);
+  font-size: clamp(35px, 6vw, 75px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+/* ANIMATION */
+
+@keyframes approcheFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLETTES */
+
+@media (max-width: 950px) {
+  .approche-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .approche-bottom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILES */
+
+@media (max-width: 600px) {
+  .approche-banner {
+    height: 290px;
+  }
+
+  .banner-content p {
+    font-size: 14px;
+  }
+
+  .approche-container {
+    padding: 45px 17px;
+  }
+
+  .approche-intro {
+    margin-bottom: 35px;
+  }
+
+  .approche-feature-card {
+    padding: 21px;
+  }
+
+  .approche-complex-content {
+    grid-template-columns: 1fr;
+  }
+
+  .approche-illustration img {
+    max-width: 210px;
+  }
+
+  .approche-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .approche-cta {
+    padding: 27px 22px;
+  }
+
+  .cta-decoration {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approche-page *,
+  .approche-page *::before,
+  .approche-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
