@@ -59,15 +59,22 @@ export default function Login() {
       // Enregistrer le token JWT pour accéder à l'espace Admin
       localStorage.setItem("cefisi_token", data.token);
       localStorage.setItem("cefisi_admin_email", data.email);
+      localStorage.setItem("cefisi_role", data.role);
 
       if (rememberMe) {
         localStorage.setItem("cefisi_remembered_id", identifier);
       } else {
         localStorage.removeItem("cefisi_remembered_id");
       }
+      
+      if (data.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate("/espace-etudiant");
+      }
 
       // Rediriger directement vers l'espace Admin de gestion des pages
-      navigate("/admin");
+     // navigate("/admin");
     } catch (err) {
       setError(err.message || "Impossible de contacter le serveur.");
     } finally {

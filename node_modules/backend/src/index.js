@@ -7,7 +7,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const db = require("./db");
-const verifyAdmin = require("./middleware/auth");
+const { verifyToken, verifyAdmin } = require("./middleware/auth");
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -39,7 +39,38 @@ async function initDefaultAdmin() {
 app.get("/api/test", (req, res) => {
   res.json({ message: "API CEFISI OK" });
 });
+// 1b. Inscription d'un nouvel utilisateur
+app.post("/api/auth/register", async (req, res) => {
+  const { prenom, nom, email, motDePasse } = req.body;
 
+  if (!prenom || !nom || !email || !motDePasse) {
+    return res.status(400).json({ erreur: "Tous les champs sont obligatoires." });
+  }
+
+  if (motDePasse.length < 8) {
+    return res.status(400).json({ erreur: "Le mot de passe doit contenir au moins 8 caractères." });
+  }
+
+  try {
+    // Vérifier si l'e-mail est déjà utilisé
+    const [existing] = await db.query("SELECT id FROM users WHERE email = ?", [email]);
+    if (existing.length > 0) {
+      return res.status(409).json({ erreur: "Cette adresse e-mail est déjà associée à un compte." });
+    }
+
+    const hashedPassword = await bcrypt.hash(motDePasse, 10);
+
+    await db.query(
+      "INSERT INTO users (prenom, nom, email, password, role) VALUES (?, ?, ?, ?, 'user')",
+      [prenom.trim(), nom.trim(), email.trim().toLowerCase(), hashedPassword]
+    );
+
+    res.status(201).json({ message: "Compte créé avec succès !" });
+  } catch (err) {
+    console.error("Erreur inscription :", err);
+    res.status(500).json({ erreur: "Erreur serveur lors de la création du compte." });
+  }
+});
 // 2. Connexion Administrateur
 app.post("/api/auth/login", async (req, res) => {
   const { email, password } = req.body;
@@ -59,11 +90,20 @@ app.post("/api/auth/login", async (req, res) => {
       return res.status(401).json({ erreur: "Identifiants incorrects" });
     }
 
-    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, {
-      expiresIn: "8h",
-    });
+    const token = jwt.sign(
+      { id: user.id, email: user.email, role: user.role },
+      JWT_SECRET,
+      { expiresIn: "8h" }
+    );
 
-    res.json({ token, email: user.email });
+    await db.query("UPDATE users SET last_login = NOW() WHERE id = ?", [user.id]);
+
+    res.json({
+      token,
+      email: user.email,
+      prenom: user.prenom,
+      role: user.role,
+    });
   } catch (err) {
     console.error("Erreur login :", err);
     res.status(500).json({ erreur: err.code || err.message || "Erreur serveur" });
@@ -215,4 +255,30 @@ app.delete("/api/pages/:id", verifyAdmin, async (req, res) => {
 app.listen(PORT, async () => {
   console.log(`API CEFISI démarrée sur http://localhost:${PORT}`);
   await initDefaultAdmin();
+});
+
+
+// 8. Espace personnel étudiant (Lecture seule : ressources + notes de l'étudiant connecté)
+app.get("/api/etudiant/espace", verifyToken, async (req, res) => {
+  try {
+    const [ressources] = await db.query(
+      "SELECT id, titre, description, lien_fichier, formation, created_at FROM ressources ORDER BY created_at DESC"
+    );
+    const [notes] = await db.query(
+      "SELECT id, matiere, note, commentaire, created_at FROM notes WHERE user_id = ? ORDER BY created_at DESC",
+      [req.user.id]
+    );
+
+    res.json({
+      etudiant: {
+        id: req.user.id,
+        email: req.user.email,
+        role: req.user.role,
+      },
+      ressources,
+      notes,
+    });
+  } catch (err) {
+    res.status(500).json({ erreur: "Erreur lors du chargement de l'espace étudiant" });
+  }
 });

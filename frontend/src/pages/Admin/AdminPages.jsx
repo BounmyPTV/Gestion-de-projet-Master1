@@ -57,7 +57,7 @@ export default function AdminPages() {
   const handleLogout = () => {
     localStorage.removeItem("cefisi_token");
     localStorage.removeItem("cefisi_admin_email");
-    navigate("/login");
+    navigate("/connexion");
   };
 
   // Gestion dynamique des blocs de compétences
@@ -158,18 +158,12 @@ export default function AdminPages() {
         {/* Barre supérieure Admin */}
         <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">Gestionnaire de pages CEFISI</h1>
+            <h1 className="text-xl font-bold text-gray-900">ESPACE ADMIN</h1>
             <p className="text-xs text-gray-500">
-              Ajoutez ou supprimez des pages de formation directement en base de données sans écrire de code.
+              
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-red-50 text-gray-700 hover:text-red-700 text-xs font-semibold cursor-pointer transition-colors"
-          >
-            Se déconnecter
-          </button>
+         
         </div>
 
         {/* Liste des pages dynamiques existantes */}

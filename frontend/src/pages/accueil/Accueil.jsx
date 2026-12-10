@@ -1,6 +1,7 @@
 import Layout from "../../components/Template/Layout";
 import "./Accueil.css";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 const sections = [
   {
@@ -105,6 +106,13 @@ function Section({ title, text, more }) {
 }
 
 export default function Home() {
+  const navigate = useNavigate();
+
+  // Détection de la session en cours (Étudiant ou Admin)
+  const token = localStorage.getItem("cefisi_token");
+  const userRole = localStorage.getItem("cefisi_role");
+  const userEmail = localStorage.getItem("cefisi_admin_email");
+
   // État pour gérer l'ouverture de la modale interactive (Candidature ou Contact)
   const [modalType, setModalType] = useState(null); // 'candidature' | 'contact' | null
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -119,9 +127,57 @@ export default function Home() {
     setFormSubmitted(true);
   };
 
+  const handleAccessSpace = () => {
+    if (!token) {
+      navigate("/connexion");
+    } else if (userRole === "admin") {
+      navigate("/admin");
+    } else {
+      navigate("/espace-etudiant");
+    }
+  };
+
   return (
     <Layout title={"La reconversion agile en informatique d'entreprise"}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+
+        {/* BARRE INTERACTIVE D'ACCÈS ÉTUDIANT / CONNEXION */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-indigo-950 via-blue-900 to-blue-800 text-white rounded-2xl px-6 py-4 shadow-md border border-blue-700/40">
+          <div className="flex items-center gap-3.5">
+            <div className="size-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0 border border-white/20">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor" className="size-5 text-blue-200">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-sm font-bold tracking-wide">
+                {token
+                  ? `Connecté : ${userEmail}`
+                  : "Portail Étudiant & Espace Pédagogique CEFISI"}
+              </p>
+              <p className="text-xs text-blue-200">
+                {token
+                  ? userRole === "admin"
+                    ? "Accédez au tableau de bord d'administration des formations."
+                    : "Consultez vos supports de cours, ressources et notes d'évaluation."
+                  : "Connectez-vous pour accéder à vos cours, notes et ressources en ligne."}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {!token && (
+              <button
+                type="button"
+                onClick={() => navigate("/inscription")}
+                className="cursor-pointer px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95"
+              >
+                Créer un compte
+              </button>
+            )}
+          
+          </div>
+        </div>
         
         {/* BLOC 1 : Présentation CEFISI + Image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-gray-100 border border-gray-200 rounded-2xl p-6 shadow-sm">
@@ -190,7 +246,7 @@ export default function Home() {
                         Spécialiste en maîtrise d'ouvrage des systèmes d'information (MOA SI)
                       </a>
                       <span className="text-xs text-blue-100 block mt-0.5">
-                        • RNCP 7, équivalent bac+5
+- RNCP 7, équivalent bac+5
                       </span>
                     </div>
                   </div>
@@ -206,7 +262,7 @@ export default function Home() {
                         Concepteur Développeur d’Applications CDA ET CDA No Code
                       </a>
                       <span className="text-xs text-blue-100 block mt-0.5">
-                        • RNCP 6, équivalent bac+4
+- RNCP 6, équivalent bac+4
                       </span>
                     </div>
                   </div>
@@ -222,7 +278,7 @@ export default function Home() {
                         Chef de projet de solutions Blockchain
                       </a>
                       <span className="text-xs text-blue-100 block mt-0.5">
-                        • Contactez-nous pour plus d'informations
+- Contactez-nous pour plus d'informations
                       </span>
                     </div>
                   </div>
@@ -287,7 +343,6 @@ export default function Home() {
         </div>
 
         {/* BLOC 4 : Partenaires */}
-
         <div className="mt-12 pt-8 border-t border-gray-200">
           <p className="text-center text-xs font-semibold uppercase tracking-wider text-gray-400 mb-6">
             Nos partenaires & financeurs
